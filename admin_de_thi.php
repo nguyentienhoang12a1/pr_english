@@ -16,7 +16,7 @@
 
             <thead>
                 <tr style="background: hsl(var(--secondary)); border-bottom: 2px solid hsl(var(--border));">
-                    <th style="padding: 1rem;">ID</th>
+
                     <th style="padding: 1rem;">Tên Đề Thi</th>
                     <th style="padding: 1rem;">Thời gian</th>
                     <th style="padding: 1rem;">Trạng thái</th>
@@ -26,7 +26,7 @@
 
             <tbody>
                 <tr style="border-bottom: 1px solid hsl(var(--border));">
-                    <td style="padding: 1rem;">#1</td>
+
 
                     <td style="padding: 1rem; font-weight: 600; color: hsl(var(--primary));">
                         Đề thi TOEIC mẫu
