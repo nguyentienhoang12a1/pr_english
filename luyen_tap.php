@@ -1,5 +1,5 @@
 <?php
-    include "./partials/header.php";
+include "./partials/header.php";
 
 ?>
 
@@ -48,8 +48,7 @@
                         display:flex;
                         align-items:center;
                         justify-content:center;
-                        font-size:1.5rem;
-                    ">
+                        font-size:1.5rem;">
                         🎧
                     </div>
 
@@ -138,15 +137,14 @@
                 </div>
 
                 <!-- NÚT BẮT ĐẦU -->
-                <form action="./php/bat_dau_luyen_tap.php" method="POST">
+                <form action="./php/xuly_luyen_tap.php" method="POST">
 
                     <input type="hidden" name="loai" value="nghe">
 
                     <button
                         type="submit"
                         class="btn btn-primary"
-                        style="width:100%; justify-content:center; height:3rem;"
-                    >
+                        style="width:100%; justify-content:center; height:3rem;">
                         🎧 Bắt đầu luyện nghe
                     </button>
 
@@ -272,8 +270,7 @@
                     <button
                         type="submit"
                         class="btn btn-primary"
-                        style="width:100%; justify-content:center; height:3rem;"
-                    >
+                        style="width:100%; justify-content:center; height:3rem;">
                         📖 Bắt đầu luyện đọc
                     </button>
 
@@ -358,6 +355,6 @@
 </main>
 
 <?php
-    include "./partials/footer.php";
+include "./partials/footer.php";
 
 ?>

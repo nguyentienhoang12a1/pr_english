@@ -1,6 +1,7 @@
 <?php
-    include "config.php";
+    require_once __DIR__ . "/../php/config.php";
 
+    session_start();
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -18,37 +19,47 @@
         </a>
         
         <div class="nav-links" data-nav-links>
-            <a href="index.php" >Trang chủ</a>
-            <a href="courses.php" >Khóa học</a>
-            <a href="danh_sach_de.php" >Luyện thi TOEIC</a>
+            <a href="../index.php" >Trang chủ</a>
+            <a href="../courses.php" >Khóa học</a>
+            <a href="../danh_sach_de.php" >Luyện thi TOEIC</a>
 
-            <a href="luyen_tap.php"  >Luyện Tập</a>
+            <a href="../luyen_tap.php"  >Luyện Tập</a>
 
             
             <!-- Khu vực quản trị dành riêng cho Admin -->
-            
-                <a href="admin_de_thi.php" >QL Đề thi</a>
-                <a href="admin_khoa_hoc.php" >QL Khóa học</a>
+            <?php
+                if ($_SESSION['VaiTro'] == 1){
+                    echo '<a href="../admin_de_thi.php" >QL Đề thi</a>';
+                    echo '<a href="../admin_khoa_hoc.php" >QL Khóa học</a>';
+                }
+            ?>
+
             
         </div>
         
         <div class="nav-actions">
-            <!-- Nút chuyển đổi giao diện sáng/tối -->
-            <button type="button" class="icon-btn" data-toggle-dark title="Giao diện tối/sáng">🌙</button>
             
             <div class="user-dropdown">
                     <a href="ho_so.php" class="btn btn-ghost btn-sm">
-                        👤 Chào, <strong>Hoang</strong>
+                        👤 Chào, <strong><?php echo  $_SESSION['Ten']?> </strong>
                     </a>
                     
                     <!-- Menu xổ xuống khi hover -->
                     <div class="dropdown-menu glass">
-                        <a href="ho_so.php">Hồ sơ cá nhân</a>
-                        <a href="php/close_session.php" class="text-danger">Đăng xuất</a>
+                        <a href="../ho_so.php">Hồ sơ cá nhân</a>
+                        
+                        <?php
+                            if (isset($_SESSION['TenDangNhap'])){
+                                echo '<a href="../login.php" class="text-danger">Đăng xuất</a>';
+                            }
+                            else {
+                                echo '<a href="login.php" class="btn btn-primary btn-sm"  >Đăng nhập</a>';
+                            }
+                        ?>
+                        
                     </div>
                 </div>
-
-                <a href="login.php" class="btn btn-primary btn-sm">Đăng nhập</a>
+                
             
             <button class="icon-btn menu-toggle" data-menu-toggle>☰</button>
         </div>
